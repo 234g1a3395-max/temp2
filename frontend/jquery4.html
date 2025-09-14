@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #fff;
+      margin: 8px auto;
+      padding: 10px;
+      border-radius: 8px;
+      width: 320px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    .deleteBtn, .completeBtn {
+      background-color: #3ce7a0;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      border: none;
+    }
+
+    .completeBtn {
+      background-color: #007bff;
+    }
+
+    .deleteBtn:hover {
+      background-color: #2bc0aa;
+    }
+
+    .completeBtn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>To Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter a new task">
+  <button id="addTaskBtn">Add Task</button>
+  <button id="appendTaskBtn">Append</button>
+  <button id="prependTaskBtn">Prepend</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    let taskCount = 0;
+
+    function createTaskItem(taskText) {
+      taskCount++;
+      return `<li><span>${taskCount}. ${taskText}</span>
+        <div class="btn-group">
+          <button class="completeBtn">Complete</button>
+          <button class="deleteBtn">Delete</button>
+        </div>
+      </li>`;
+    }
+
+    $(document).ready(function () {
+      $("#addTaskBtn").click(function () {
+        let task = $("#taskInput").val().trim();
+        if (task) {
+          $("#taskList").append(createTaskItem(task));
+          $("#taskInput").val("");
+        }
+      });
+
+      $("#appendTaskBtn").click(function () {
+        $("#taskList").append(createTaskItem("Task 1"));
+        $("#taskList").append(createTaskItem("Task 2"));
+        $("#taskList").append(createTaskItem("Task 3"));
+      });
+
+      $("#prependTaskBtn").click(function () {
+        $("#taskList").prepend(createTaskItem("Task 3"));
+        $("#taskList").prepend(createTaskItem("Task 2"));
+        $("#taskList").prepend(createTaskItem("Task 1"));
+      });
+
+      $(document).on("click", ".deleteBtn, .completeBtn", function () {
+        $(this).closest("li").remove();
+        renumberTasks();
+      });
+
+      function renumberTasks() {
+        taskCount = 0;
+        $("#taskList li").each(function () {
+          taskCount++;
+          let taskText = $(this).find("span").text().split(". ")[1];
+          $(this).find("span").text(`${taskCount}. ${taskText}`);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
